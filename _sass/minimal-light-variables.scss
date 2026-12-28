@@ -22,11 +22,24 @@ $dark-accent: rgb(62, 183, 240);
 $tablet: "print, screen and (max-width: 960px)";
 $phone: "print, screen and (max-width: 480px)";
 
-// Wraps its content in a dark-mode media query (and drops it when $dark-mode is false).
+// Applies its content in dark mode: when the device is dark, unless the visitor
+// picked light with the button (assets/js/theme.js), or when they picked dark.
+// Printing always uses the light colors.
 @mixin dark {
   @if $dark-mode {
-    @media (prefers-color-scheme: dark) {
-      @content;
+    @media screen and (prefers-color-scheme: dark) {
+      @if & {
+        html:not([data-theme="light"]) & { @content; }
+      } @else {
+        html:not([data-theme="light"]) { @content; }
+      }
+    }
+    @media screen {
+      @if & {
+        html[data-theme="dark"] & { @content; }
+      } @else {
+        html[data-theme="dark"] { @content; }
+      }
     }
   }
 }

@@ -11,12 +11,12 @@
   --global-footer-text-color: #e8e8e8;
   --global-footer-link-color: #ffffff;
   --global-distill-app-color: #828282;
+}
 
-  @include dark {
-    --global-bg-color: #{$dark-bg};
-    --global-text-color: #{$dark-text};
-    --global-theme-color: rgb(36, 150, 203);
-  }
+@include dark {
+  --global-bg-color: #{$dark-bg};
+  --global-text-color: #{$dark-text};
+  --global-theme-color: rgb(36, 150, 203);
 }
 
 blockquote {

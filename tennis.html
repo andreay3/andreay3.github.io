@@ -8,10 +8,12 @@
 <link rel="icon" media="(prefers-color-scheme:dark)" href="assets/img/favicon-dark.png" type="image/png">
 <link rel="icon" media="(prefers-color-scheme:light)" href="assets/img/favicon.png" type="image/png">
 <script src="assets/js/favicon-switcher.js" defer></script>
+<script src="assets/js/theme.js"></script>
 <link rel="stylesheet" href="assets/css/font.css">
 <style>
 :root{color-scheme:light;--bg:#fff;--text:#595959;--strong:#222;--head:#043361;--link:#06699b;--line:#e5e5e5;--dot:#a9adb8;--c1:#257de0;--c2:#f47230;--c3:#00b894}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#20212b;--text:#dadbdf;--strong:#eeeff0;--head:#3eb7f0;--link:#3eb7f0;--line:#3b3d4a;--dot:#777b8a;--c1:#338ced;--c2:#e76624;--c3:#00a888}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#20212b;--text:#dadbdf;--strong:#eeeff0;--head:#3eb7f0;--link:#3eb7f0;--line:#3b3d4a;--dot:#777b8a;--c1:#338ced;--c2:#e76624;--c3:#00a888}}
+@media screen{:root[data-theme="dark"]{color-scheme:dark;--bg:#20212b;--text:#dadbdf;--strong:#eeeff0;--head:#3eb7f0;--link:#3eb7f0;--line:#3b3d4a;--dot:#777b8a;--c1:#338ced;--c2:#e76624;--c3:#00a888}}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--text);font:17px/1.5 "Crimson Pro",serif}
 main{max-width:860px;margin:0 auto;padding:36px 20px 60px}
