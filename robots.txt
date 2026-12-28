@@ -1,0 +1,13 @@
+# The home page is left crawlable on purpose: search engines must be able to
+# read its "noindex" tag to know not to list it.
+User-agent: *
+Disallow: /assets/files/
+Disallow: /assets/img/
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: PerplexityBot
+User-agent: Bytespider
+Disallow: /

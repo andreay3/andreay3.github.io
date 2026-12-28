@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennis "advantage" ratings | Andrea Y.</title>
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/css/font.css">
+<style>
+:root{color-scheme:light;--bg:#fff;--text:#595959;--strong:#222;--head:#043361;--link:#06699b;--line:#e5e5e5;--dot:#a9adb8;--c1:#257de0;--c2:#f47230;--c3:#00b894}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#20212b;--text:#dadbdf;--strong:#eeeff0;--head:#3eb7f0;--link:#3eb7f0;--line:#3b3d4a;--dot:#777b8a;--c1:#338ced;--c2:#e76624;--c3:#00a888}}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:17px/1.5 "Crimson Pro",serif}
+main{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+h1,h2{color:var(--head);font-weight:500;line-height:1.2}h1{font-size:32px;margin:14px 0 10px}h2{font-size:25px;margin:44px 0 6px}
+p{margin:0 0 14px}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+b,strong{color:var(--strong);font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;margin:12px 0}
+label{display:flex;flex-direction:column;font-size:15px;gap:3px}
+input,select,button{font:inherit;font-size:16px;color:var(--strong);background:var(--bg);border:1px solid var(--dot);border-radius:6px;padding:5px 9px}
+input{width:210px}button{cursor:pointer}
+svg{display:block;width:100%;height:auto;font:13px "Crimson Pro",serif;overflow:visible}
+svg text{fill:var(--text)}svg .nm{fill:var(--strong);font-size:14px}
+.grid{stroke:var(--line)}.zero{stroke:var(--dot)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.two h3{font-size:18px;margin:0 0 4px;color:var(--strong);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:4px 0 8px}.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:lining-nums tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:nth-child(2),td:nth-child(2){text-align:left}
+th button{border:0;padding:0;background:none;font-weight:600}td:nth-child(2) button{border:0;padding:0;background:none;color:var(--link);text-align:left}
+#tip{position:fixed;pointer-events:none;background:var(--strong);color:var(--bg);padding:6px 10px;border-radius:6px;font-size:14px;line-height:1.35;display:none;z-index:9;max-width:240px}#tip b{color:inherit}
+.note{font-size:15px}
+@media(max-width:640px){.two{grid-template-columns:1fr}label,input,select{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">&larr; Andrea Y.</a>
+<h1>Rating tennis players by "advantage"</h1>
+<p>The server starts each point with an advantage. A good server keeps it, and a good returner takes it away. These ratings measure both, shot by shot, for ATP players in the Match Charting Project.</p>
+<p><b>How to read the scores:</b> higher is better for all three. Serve is how much advantage a player keeps when serving. Return is usually below zero because the server is favored, so closer to zero is better. Net is the two added together.</p>
+<p id="finding"></p>
+
+<h2>Serve and return, all time</h2>
+<p>Players toward the top right are strong at both. Point at a dot to see who it is.</p>
+<div class="controls">
+<label>Minimum points charted<select id="min"><option value="0">All players</option><option value="1000">1,000</option><option value="3000" selected>3,000</option><option value="10000">10,000</option></select></label>
+<label>Highlight a player<input id="find" list="all" placeholder="Type a name"></label>
+</div>
+<div id="scatter"></div>
+
+<h2>Rankings</h2>
+<p>Click a heading to sort, or a name to see that player in the charts. ATP rank is from April 2024 and is blank for players outside the top 100.</p>
+<div class="scroll"><table><thead><tr id="hd"></tr></thead><tbody id="rows"></tbody></table></div>
+<p style="margin-top:12px"><button id="more"></button></p>
+
+<h2>A player over time</h2>
+<p>Yearly scores for the 164 players with enough data. Years with few charted matches jump around more.</p>
+<div class="controls">
+<label>Player<input id="tp" list="tr" value="Novak Djokovic"></label>
+<label>Adjust for how strong each year was<select id="adj"><option value="1">Yes, relative to 2023</option><option value="0">No</option></select></label>
+</div>
+<div id="trend"></div>
+
+<h2>Strength through a rally</h2>
+<p>How much each shot of the rally adds to a player's score. Odd shots are the server's and even shots are the returner's. Shots with fewer than 30 points are left out.</p>
+<div class="controls"><label>Player 1<input class="rp" list="all" value="Novak Djokovic"></label><label>Player 2<input class="rp" list="all" value="Sebastian Baez"></label><label>Player 3<input class="rp" list="all" value="John Isner"></label></div>
+<div class="legend" id="rl"></div>
+<div class="two"><div><h3>On serve</h3><div id="rs"></div></div><div><h3>On return</h3><div id="rr"></div></div></div>
+
+<h2>About the data</h2>
+<p class="note">Point-by-point data comes from the <a href="https://github.com/JeffSackmann/tennis_MatchChartingProject">Match Charting Project</a> (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>), last updated in April 2024. Volunteers choose which matches to chart, so famous players and big matches are over-represented. The R code is on <a href="https://github.com/andreay3/ennis-tennis">GitHub</a>.</p>
+<datalist id="all"></datalist><datalist id="tr"></datalist>
+</main>
+<div id="tip"></div>
+<script src="assets/js/tennis-data.js"></script>
+<script>
+const D=window.TENNIS,$=id=>document.getElementById(id),C=['var(--c1)','var(--c2)','var(--c3)'];
+const P=D.players.map(([name,s,r,n,pts,rank])=>({name,s,r,n,pts,rank}));
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=(v,d=3)=>v==null?'':(v<0?'\u2212':'')+Math.abs(v).toFixed(d);
+const match=(v,list)=>{v=v.trim().toLowerCase();return v&&list.find(n=>n.toLowerCase()===v)};
+const names=P.map(p=>p.name),tnames=Object.keys(D.trend).sort();
+$('all').innerHTML=[...names].sort().map(n=>`<option value="${esc(n)}">`).join('');
+$('tr').innerHTML=tnames.map(n=>`<option value="${esc(n)}">`).join('');
+function ticks(a,b,n){const raw=(b-a)/n,m=10**Math.floor(Math.log10(raw)),s=[1,2,5,10].find(k=>k*m>=raw)*m,o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+1e-9;v+=s)o.push(Math.abs(v)<1e-9?0:v);return o}
+const tip=$('tip');
+function show(e,h){tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth,x=Math.max(6,Math.min(e.clientX+14,innerWidth-w-6));tip.style.left=x+'px';tip.style.top=Math.max(6,e.clientY-tip.offsetHeight-12)+'px'}
+const hide=()=>tip.style.display='none';
+function frame(W,H,m,xr,yr,xt,yt,xl,yl,xf,yf){const X=v=>m.l+(v-xr[0])/(xr[1]-xr[0])*(W-m.l-m.r),Y=v=>H-m.b-(v-yr[0])/(yr[1]-yr[0])*(H-m.t-m.b);
+ let s=yt.map(v=>`<line class="${v===0?'zero':'grid'}" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-7}" y="${Y(v)+4}" text-anchor="end">${yf(v)}</text>`).join('');
+ s+=xt.map(v=>`<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${xf(v)}</text>`).join('');
+ s+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">${xl}</text><text x="${m.l}" y="${m.t-10}">${yl}</text>`;return{X,Y,s}}
+const pad=(a,p=.06)=>{const lo=Math.min(...a),hi=Math.max(...a),d=(hi-lo||.1)*p;return[lo-d,hi+d]};
+const width=el=>Math.max(300,el.clientWidth);
+const base=()=>P.filter(p=>p.pts>=+$('min').value);
+
+function scatter(){const el=$('scatter'),W=width(el),H=W<500?380:480,m={l:48,r:18,t:28,b:44},d=base(),hit=match($('find').value,names),h=P.find(p=>p.name===hit);
+ const all=h&&!d.includes(h)?[...d,h]:d,xr=pad(all.map(p=>p.s)),yr=pad(all.map(p=>p.r)),F=frame(W,H,m,xr,yr,ticks(...xr,W<500?4:7),ticks(...yr,6),'Serve score (right is better)','Return score (up is better)',v=>f(v,2),v=>f(v,2));
+ const top=h?[h]:[...d].sort((a,b)=>b.n-a.n).slice(0,W<500?3:6);let used=[];
+ const dots=all.map(p=>`<circle cx="${F.X(p.s)}" cy="${F.Y(p.r)}" r="${top.includes(p)?6:4.5}" fill="${top.includes(p)?C[0]:'var(--dot)'}" stroke="var(--bg)" stroke-width="1.5"/>`).join('');
+ const labs=top.map(p=>{const x=F.X(p.s),right=x>W-130;let y=F.Y(p.r)+4;for(const o of [0,-14,14,-28,28]){const t=y+o;if(!used.some(u=>Math.abs(u[1]-t)<14&&Math.abs(u[0]-x)<120)){y=t;break}}used.push([x,y]);return`<text class="nm" x="${x+(right?-10:10)}" y="${y}" text-anchor="${right?'end':'start'}" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">${esc(p.name)}</text>`}).join('');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter plot of serve score against return score for ${all.length} players. The same numbers are in the table below.">${F.s}${dots}${labs}</svg>`;
+ const svg=el.firstChild;svg.onpointermove=svg.onpointerdown=e=>{const b=svg.getBoundingClientRect(),k=W/b.width,x=(e.clientX-b.left)*k,y=(e.clientY-b.top)*k;let q=null,bd=400;for(const p of all){const dd=(F.X(p.s)-x)**2+(F.Y(p.r)-y)**2;if(dd<bd){bd=dd;q=p}}
+  q?show(e,`<b>${esc(q.name)}</b><br>Net ${f(q.n)}<br>Serve ${f(q.s)}, return ${f(q.r)}<br>${q.pts.toLocaleString('en-US')} points`):hide()};svg.onpointerleave=hide}
+
+const cols=[['#'],['Player','name'],['Net','n'],['Serve','s'],['Return','r'],['Points','pts'],['ATP rank','rank']];let sort='n',dir=-1,full=false;
+function table(){$('hd').innerHTML=cols.map(([t,k])=>k?`<th aria-sort="${sort===k?(dir<0?'descending':'ascending'):'none'}"><button data-k="${k}">${t}${sort===k?(dir<0?' \u2193':' \u2191'):''}</button></th>`:`<th>${t}</th>`).join('');
+ const d=base().sort((a,b)=>a[sort]==null?1:b[sort]==null?-1:(a[sort]<b[sort]?-1:a[sort]>b[sort]?1:b.pts-a.pts&&(b.pts-a.pts)*dir*-1)*dir);
+ $('rows').innerHTML=(full?d:d.slice(0,15)).map((p,i)=>`<tr><td>${i+1}</td><td><button data-n="${esc(p.name)}">${esc(p.name)}</button></td><td><b>${f(p.n)}</b></td><td>${f(p.s)}</td><td>${f(p.r)}</td><td>${p.pts.toLocaleString('en-US')}</td><td>${p.rank??''}</td></tr>`).join('');
+ $('more').textContent=full?'Show top 15':`Show all ${d.length}`}
+$('hd').onclick=e=>{const k=e.target.dataset.k;if(!k)return;if(sort===k)dir*=-1;else{sort=k;dir=k==='name'||k==='rank'?1:-1}table()};
+$('more').onclick=()=>{full=!full;table()};
+$('rows').onclick=e=>{const n=e.target.dataset.n;if(!n)return;$('find').value=n;if(D.trend[n]){$('tp').value=n;trend()}document.querySelector('.rp').value=n;rally();scatter();$('scatter').scrollIntoView({block:'center',behavior:'smooth'})};
+
+function lines(el,W,H,m,xs,series,xl,yl,xf,head,r){const vals=series.flatMap(s=>s.v.filter(v=>v!=null));if(!vals.length){el.innerHTML='<p>No data for this choice.</p>';return}
+ const yr=pad([...vals,0],.08),xr=xs.length>1?[xs[0],xs.at(-1)]:[xs[0]-1,xs[0]+1],xt=xs.length>1?ticks(...xr,Math.min(xs.at(-1)-xs[0],W<450?5:9)).filter(Number.isInteger):xs,F=frame(W,H,m,xr,yr,xt,ticks(...yr,5),xl,yl,xf,v=>f(v,2));
+ const g=series.map(s=>{let d='',pen=false;s.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+F.X(xs[i])+' '+F.Y(v);pen=true});return`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2"/>`+s.v.map((v,i)=>v==null?'':`<circle cx="${F.X(xs[i])}" cy="${F.Y(v)}" r="${r}" fill="${s.c}" stroke="var(--bg)" stroke-width="1.5"/>`).join('')}).join('');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(yl+': '+series.map(s=>s.t).join(', '))}">${F.s}<line class="zero" id="cur" y1="${m.t}" y2="${H-m.b}" visibility="hidden"/>${g}</svg>`;
+ const svg=el.firstChild,cur=svg.querySelector('#cur');svg.onpointermove=svg.onpointerdown=e=>{const b=svg.getBoundingClientRect(),x=(e.clientX-b.left)*W/b.width;let i=0;xs.forEach((v,j)=>{if(Math.abs(F.X(v)-x)<Math.abs(F.X(xs[i])-x))i=j});cur.setAttribute('x1',F.X(xs[i]));cur.setAttribute('x2',F.X(xs[i]));cur.setAttribute('visibility','visible');
+  show(e,`<b>${head(xs[i])}</b>`+series.map(s=>`<br>${esc(s.t)}: ${s.v[i]==null?'too few points':f(s.v[i])}`).join(''))};svg.onpointerleave=()=>{hide();cur.setAttribute('visibility','hidden')}}
+const legend=s=>s.map(x=>`<span><i style="background:${x.c}"></i>${esc(x.t)}</span>`).join('');
+function trend(){const n=match($('tp').value,tnames),el=$('trend');if(!n){el.innerHTML='<p>No yearly data for that name. Pick one from the list.</p>';return}
+ const a=+$('adj').value,d=D.trend[n],sv=d.map(y=>y[1]+a*y[3]),rt=d.map(y=>y[2]+a*y[4]);
+ const S=[{t:'Serve',v:sv,c:C[0]},{t:'Return',v:rt,c:C[1]},{t:'Net',v:sv.map((v,i)=>v+rt[i]),c:C[2]}];
+ el.innerHTML=`<div class="legend">${legend(S)}</div><div></div>`;const W=width(el);lines(el.lastChild,W,W<500?300:360,{l:48,r:14,t:28,b:44},d.map(y=>y[0]),S,'Year','Score, '+esc(n),v=>v,v=>v,4)}
+function rally(){const ch=[...document.querySelectorAll('.rp')].map((e,i)=>({n:match(e.value,names),c:C[i]})).filter(x=>x.n&&D.serve[x.n]);
+ $('rl').innerHTML=legend(ch.map(x=>({t:x.n,c:x.c})));const xs=[...Array(12)].map((_,i)=>i+1);
+ for(const[id,k]of[['rs','serve'],['rr','ret']]){const el=$(id),W=width(el);lines(el,W,290,{l:48,r:12,t:28,b:44},xs,ch.map(x=>({t:x.n,v:D[k][x.n],c:x.c})),'Shot of the rally','Score',v=>v,v=>'Shot '+v,3.5)}}
+const t3=P.filter(p=>p.pts>=3000).sort((a,b)=>b.n-a.n);
+$('finding').innerHTML=`<b>The result:</b> among the ${t3.length} players with at least 3,000 charted points, ${esc(t3[0].name)} (${f(t3[0].n)}) and ${esc(t3[1].name)} (${f(t3[1].n)}) have the highest net scores, followed by ${esc(t3[2].name)} (${f(t3[2].n)}) and ${esc(t3[3].name)} (${f(t3[3].n)}).`;
+$('min').onchange=()=>{full=false;scatter();table()};$('find').oninput=scatter;$('tp').oninput=trend;$('adj').onchange=trend;document.querySelectorAll('.rp').forEach(e=>e.oninput=rally);
+const draw=()=>{scatter();trend();rally()};table();draw();let rz,lw=innerWidth;onresize=()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rz);rz=setTimeout(draw,120)};
+</script>
+</body>
+</html>

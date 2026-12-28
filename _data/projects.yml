@@ -1,0 +1,80 @@
+# Project groups, in the order they appear on the page.
+# To hide a project, add "hidden: true" under its title. Delete that line to show it again.
+- group: Economics
+  projects:
+    - title: Picking stocks with the polynomial weights algorithm
+      link: assets/files/polynomial-weights.pdf
+      image: assets/img/polynomial-weights.png
+      alt: Pseudocode for the polynomial weights algorithm
+      text: >-
+        Applying the polynomial weights algorithm from Algorithmic Game Theory to various portfolios of stocks
+
+    - title: Insider trading returns
+      link: assets/files/insider-trading.pdf
+      image: assets/img/insider-trading.png
+      alt: Histogram of average 180-day market-adjusted returns on purchases by corporate insiders
+      text: >-
+        Final project presentation on abnormal trades by corporate insiders for a Forensic Accounting class
+
+    - title: Hedging jet fuel with heating oil futures
+      hidden: true
+      link: https://github.com/andreay3/jet-fuel-cross-hedge
+      image: assets/img/jet-fuel.png
+      alt: Scatter plot of jet fuel price changes against heating oil futures price changes over 25 six-month trades, with a fitted line
+      text: >-
+        A simple hedge ratio regression based on an example provided in Options, Futures, and Other Derivatives (Hull, Basu)
+
+    - title: Time series models of the S&amp;P 500
+      hidden: true
+      link: https://github.com/andreay3/time-series-explore
+      image: assets/img/volatility.png
+      alt: Line chart of realized S&P 500 volatility from 2021 to 2026 against forecasts from the VIX and GARCH
+      text: >-
+        Jupyter notebooks explaining how to build up from AR, MA models to ARMA, ARIMA, ARCH, GARCH
+
+- group: Other
+  projects:
+    - title: NFL comebacks
+      hidden: true
+      link: https://github.com/andreay3/nfl-comebacks
+      image: assets/img/nfl.png
+      alt: Chart comparing four other win probability sources with my model, with 95% intervals. All four score better, but only vegas_wp clearly.
+      text: >-
+        Using XGBoost and LightGBM to forecast win probabilities in the 4th quarter (late-stage) using play-by-play data. Overall appears indistinguishable from Kalshi and Polymarket predictions
+
+    - title: Rating tennis players by "advantage"
+      link: tennis.html
+      image: assets/img/tennis.png
+      alt: Scatter plot of 114 ATP players by advantage on serve and on return, with Sampras, Federer, Djokovic, Borg, Cressy and Karlovic labeled
+      text: >-
+        Using R to visualize the "efficient frontier" of serve and return skill amongst 114 ATP players with at least 3,000 charted points each, using data from the <a href="https://github.com/JeffSackmann/tennis_MatchChartingProject">Match Charting Project</a>.
+
+    - title: "Monte Carmelo: predicting NBA scores with GPT-4"
+      hidden: true
+      link: assets/files/monte-carmelo.pdf
+      image: assets/img/monte-carmelo.png
+      alt: Three scatter plots comparing actual total scores with doubled halftime scores, the Vegas over/under and the GPT-4 predictions
+      text: >-
+        Trained GPT-4 on play-by-play commentary for a Sports Analytics final project. More promising for predicting win probabilities (model tended to overestimate comeback probabilities) than total scores
+
+    - title: Decision theories and causal graphs
+      link: assets/files/decision-theories.pdf
+      image: assets/img/decision-theories.png
+      alt: Causal graphs of the original Newcomb problem under evidential, causal and functional decision theory
+      text: >-
+        Literature review for Topics in Mathematical Logic research seminar, explaining how causal, evidential and functional decision theory handle Newcomb's problem and the prisoner's dilemma,
+        and what that could mean for AI systems
+
+    - title: Extending the Off-Switch Game
+      link: assets/files/off-switch-game.pdf
+      image: assets/img/off-switch-game.png
+      alt: Map of when a robot should act, shut down or defer to a human, depending on its beliefs and how uncertain it is
+      text: >-
+        Final paper for Topics in Mathematical Logic research seminar. Using Python simulations to explore when it is optimal for AI to act autonomously vs. defer to human intervention. Extends the 2017 paper by Hadfield-Menell et al.
+
+    - title: Tradebook
+      link: https://github.com/andreay3/tradebook
+      image: assets/img/tradebook.png
+      alt: Tradebook showing total profit and loss and a table of open positions, using made-up trades
+      text: >-
+        A log to keep track of trades across various brokerages/personal accounts and measure skill in trading specific securities
